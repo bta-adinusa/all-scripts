@@ -48,7 +48,7 @@ mem_to_mi() {
 sum_used_cpu_on_node() {
   local node="$1"
   local vals
-  vals=$(kubectl get pods --field-selector spec.nodeName="$node" -o jsonpath='{range .items[*]}{range .spec.containers[*]}{.resources.requests.cpu}{" "}{end}{end}' 2>/dev/null || true)
+  vals=$(kubectl get pods -A --field-selector spec.nodeName="$node" -o jsonpath='{range .items[*]}{range .spec.containers[*]}{.resources.requests.cpu}{" "}{end}{end}' 2>/dev/null || true)
   [[ -z "$vals" ]] && echo 0 && return
   local sum=0
   for tok in $vals; do
@@ -64,7 +64,7 @@ sum_used_cpu_on_node() {
 sum_used_mem_on_node() {
   local node="$1"
   local vals
-  vals=$(kubectl get pods --field-selector spec.nodeName="$node" -o jsonpath='{range .items[*]}{range .spec.containers[*]}{.resources.requests.memory}{" "}{end}{end}' 2>/dev/null || true)
+  vals=$(kubectl get pods -A --field-selector spec.nodeName="$node" -o jsonpath='{range .items[*]}{range .spec.containers[*]}{.resources.requests.memory}{" "}{end}{end}' 2>/dev/null || true)
   [[ -z "$vals" ]] && echo 0 && return
   local sum=0
   for tok in $vals; do
